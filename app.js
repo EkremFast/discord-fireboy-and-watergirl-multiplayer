@@ -706,6 +706,10 @@
           localHeldCodes.delete(code);
         }
 
+        if (!event.composedPath().includes(target)) {
+          dispatchKeyboard(event.type, code, ROLE_KEYMAP[assignedRole][code]);
+        }
+
         sendInput(event.type, assignedRole, code);
       }
 
